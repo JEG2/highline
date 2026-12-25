@@ -1,5 +1,3 @@
-unless SimpleCov.running
-  SimpleCov.start do
-    add_filter "test_"
-  end
+SimpleCov.configure do
+  add_filter "test_"
 end
