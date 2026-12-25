@@ -4,7 +4,10 @@
 require "English"
 
 # Run code coverage only for mri
-require "simplecov" if RUBY_ENGINE == "ruby"
+if RUBY_ENGINE == "ruby"
+  require "simplecov"
+  SimpleCov.start
+end
 
 # Compatibility module for StringIO, File
 # and Tempfile. Necessary for some tests.
