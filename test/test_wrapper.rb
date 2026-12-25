@@ -148,6 +148,14 @@ class TestHighLineWrapper < Minitest::Test
     end
   end
 
+  def test_wrap_when_backslashes_present
+    assert_equal 'copy C:\2024\report' "\nto the other folder",
+                 HighLine::Wrapper.wrap('copy C:\2024\report to the other folder', 20)
+
+    assert_equal 'delete all \0 bytes' "\nfrom the file",
+                 HighLine::Wrapper.wrap('delete all \0 bytes from the file', 20)
+  end
+
   def test_wrap_when_multibyte_characters_present
     line_ascii = "Sera um passaro?"
     line_utf8  = "Será um pássaro?"
