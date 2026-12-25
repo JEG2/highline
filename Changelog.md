@@ -2,6 +2,9 @@
 
 Below is a complete listing of changes for each revision of HighLine.
 
+### 3.1.4 / 2026-12-25
+* PR #286 - Fix wrapping of text with backslashes (@vikashagarwal)
+
 ### 3.1.3 / 2026-05-31
 * Improve Ruby 4 compatibility and CI coverage (@abinoam)
   * Avoid `Class#stub` usage on Ruby 4
