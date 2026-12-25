@@ -29,7 +29,7 @@ class HighLine
           if index
             replace[index, 1] = "\n"
             replace.sub!(/\n[ \t]+/, "\n")
-            line.sub!(search, replace)
+            line.sub!(search) { replace }
           else
             line[$LAST_MATCH_INFO.begin(1) + wrap_at, 0] = "\n"
           end
