@@ -66,7 +66,7 @@ jobs:
         '
     - name: Update coverage badge
       if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && matrix.os == 'ubuntu-latest' && matrix.ruby-version == 'ruby' }}
-      uses: Schneegans/dynamic-badges-action@v1.8.0
+      uses: Schneegans/dynamic-badges-action@v1.9.0
       with:
         auth: ${{ secrets.GIST_TOKEN }}
         gistID: 70532e48ae064176aaded5fbbdbf2ffc
