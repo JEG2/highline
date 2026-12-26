@@ -25,7 +25,7 @@ DESCRIPTION
   end
   spec.require_paths = ["lib"]
 
-  spec.extra_rdoc_files = %w[README.md TODO Changelog.md LICENSE]
+  spec.extra_rdoc_files = %w[README.md Changelog.md LICENSE]
 
   spec.required_ruby_version = ">= 3.0"
 
