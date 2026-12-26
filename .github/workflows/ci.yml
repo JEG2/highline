@@ -35,6 +35,8 @@ jobs:
           - os: windows-latest
             ruby-version: mswin
           - os: windows-latest
+            ruby-version: mswin-head
+          - os: windows-latest
             ruby-version: ucrt
           - os: macos-latest
             ruby-version: 'head'
