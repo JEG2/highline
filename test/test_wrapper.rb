@@ -148,6 +148,11 @@ class TestHighLineWrapper < Minitest::Test
     end
   end
 
+  def test_wrap_line_after_colored_line
+    assert_equal "\e[31mWarning\e[0m\nThe disk is\nalmost full",
+                 HighLine::Wrapper.wrap("\e[31mWarning\e[0m\nThe disk is almost full", 12)
+  end
+
   def test_wrap_when_backslashes_present
     assert_equal 'copy C:\2024\report' "\nto the other folder",
                  HighLine::Wrapper.wrap('copy C:\2024\report to the other folder', 20)

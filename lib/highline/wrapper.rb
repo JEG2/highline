@@ -16,12 +16,12 @@ class HighLine
     # @param wrap_at [#to_i] column count to wrap the text into
     def self.wrap(text, wrap_at)
       return text unless wrap_at
-      wrap_at = Integer(wrap_at)
+      columns = Integer(wrap_at)
 
       wrapped = []
       text.each_line do |line|
         # take into account color escape sequences when wrapping
-        wrap_at += (line.length - actual_length(line))
+        wrap_at = columns + (line.length - actual_length(line))
         while line =~ /([^\n]{#{wrap_at + 1},})/
           search  = Regexp.last_match(1).dup
           replace = Regexp.last_match(1).dup
