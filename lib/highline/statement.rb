@@ -1,8 +1,8 @@
 # coding: utf-8
 
-require "highline/wrapper"
-require "highline/paginator"
-require "highline/template_renderer"
+require_relative "wrapper"
+require_relative "paginator"
+require_relative "template_renderer"
 
 class HighLine
   # This class handles proper formatting based
@@ -78,11 +78,7 @@ class HighLine
     end
 
     def template
-      @template ||= if ERB.instance_method(:initialize).parameters.assoc(:key) # Ruby 2.6+
-        ERB.new(template_string, trim_mode: "%")
-      else
-        ERB.new(template_string, nil, "%")
-      end
+      @template ||= ERB.new(template_string, trim_mode: "%")
     end
   end
 end

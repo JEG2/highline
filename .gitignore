@@ -5,3 +5,4 @@ coverage
 Gemfile.lock
 *.swp
 *.swo
+mruby/build_config.rb.lock

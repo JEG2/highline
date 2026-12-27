@@ -600,6 +600,23 @@ class TestMenu < Minitest::Test
     assert_equal(:quit, selected)
   end
 
+  def test_one_line_layout_repeats_only_the_spaces_of_the_prompt
+    { "?  " => "?  (a or b)  ", "?\n" => "?\n(a or b)\n" }.each do |prompt, text|
+      @output.truncate(@output.rewind)
+      @input.truncate(@input.rewind)
+      @input << "a\n"
+      @input.rewind
+
+      @terminal.choose do |menu|
+        menu.layout = :one_line
+        menu.prompt = prompt
+        menu.choices("a", "b")
+      end
+
+      assert_equal(text, @output.string)
+    end
+  end
+
   def test_symbols
     @input << "3\n"
     @input.rewind

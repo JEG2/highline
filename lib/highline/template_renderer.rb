@@ -1,16 +1,9 @@
 # coding: utf-8
 
-require "forwardable"
-
 class HighLine
   # Renders an erb template taking a {Question} and a {HighLine} instance
   # as context.
   class TemplateRenderer
-    extend Forwardable
-
-    def_delegators :@highline, :color, :list, :key
-    def_delegators :@source, :answer_type, :prompt, :header, :answer
-
     # @return [ERB] ERB template being rendered
     attr_reader :template
 
@@ -35,7 +28,12 @@ class HighLine
 
     # @return [String] rendered template
     def render
-      template.result(binding)
+      template.result(template_context)
+    end
+
+    # @return [Binding] what ERB needs
+    def template_context
+      binding
     end
 
     # Returns an error message when the called method
@@ -47,10 +45,42 @@ class HighLine
         "Try #{methods(false).sort.inspect}"
     end
 
+    # @!group Methods available to the templates
+
+    def color(*args)
+      highline.color(*args)
+    end
+
+    def list(*args)
+      highline.list(*args)
+    end
+
+    def key
+      highline.key
+    end
+
+    def answer_type
+      source.answer_type
+    end
+
+    def prompt
+      source.prompt
+    end
+
+    def header
+      source.header
+    end
+
+    def answer
+      source.answer
+    end
+
     # @return [Question, Menu] {#source} attribute.
     def menu
       source
     end
+
+    # @!endgroup
 
     # If some constant is missing at this TemplateRenderer instance,
     # get it from HighLine. Useful to get color and style constants.

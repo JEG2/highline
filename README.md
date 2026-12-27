@@ -175,6 +175,14 @@ You can also build and install directly:
 $ rake install
 ```
 
+Other Ruby implementations
+--------------------------
+
+HighLine is also available for:
+
+* mruby, as a mrbgem. See [mruby/README.md](mruby/README.md).
+* Spinel, as a package. See [spinel/README.md](spinel/README.md).
+
 Contributing
 ------------
 

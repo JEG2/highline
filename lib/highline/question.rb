@@ -9,10 +9,9 @@
 #  This is Free Software.  See LICENSE and COPYING for details.
 
 require "English"
-require "optparse"
-require "date"
 require "pathname"
-require "highline/question/answer_converter"
+require_relative "completion"
+require_relative "question/answer_converter"
 
 class HighLine
   #
@@ -65,7 +64,7 @@ class HighLine
       @overwrite    = false
       @user_responses = {}
       @internal_responses = default_responses_hash
-      @directory = Pathname.new(File.expand_path(File.dirname($PROGRAM_NAME)))
+      @directory = default_directory
 
       # allow block to override settings
       yield self if block_given?
@@ -114,7 +113,7 @@ class HighLine
     # fast enough to have letters still show up (when reading character by
     # character only).
     #
-    attr_accessor :echo
+    attr_reader :echo
     #
     # Use the Reline library to fetch input.  This allows input editing as
     # well as keeping a history.  In addition, tab will auto-complete
@@ -137,7 +136,7 @@ class HighLine
     #
     attr_accessor :case
     # Used to provide a default answer to this question.
-    attr_accessor :default
+    attr_reader :default
     # Set it to a truthy or falsy value to enable or disable showing the default
     # value hint between vertical bars (pipes) when asking the question.
     # Defaults to +true+
@@ -166,7 +165,7 @@ class HighLine
     #               evaluated with access to question and answer and
     #               is then used as the confirm question.
     # When set to +false+ or +nil+ (the default), answers are not confirmed.
-    attr_accessor :confirm
+    attr_reader :confirm
     #
     # When set, the user will be prompted for multiple answers which will
     # be collected into an Array or Hash and returned as the final answer.
@@ -239,6 +238,24 @@ class HighLine
     # the screen.
     #
     attr_accessor :overwrite
+
+    # These writers are not declared by attr_accessor because Spinel fails to
+    # compile menu.default = "text" when a subclass inherits the generated one.
+
+    # @param value [Object] see {#echo}
+    def echo=(value)
+      @echo = value
+    end
+
+    # @param value [Object] see {#default}
+    def default=(value)
+      @default = value
+    end
+
+    # @param value [Object] see {#confirm}
+    def confirm=(value)
+      @confirm = value
+    end
 
     #
     # Returns the provided _answer_string_ or the default answer for this
@@ -378,10 +395,7 @@ class HighLine
     # @param answer_string [String]
     # @return [String]
     def choices_complete(answer_string)
-      # cheating, using OptionParser's Completion module
-      choices = selection
-      choices.extend(OptionParser::Completion)
-      answer = choices.complete(answer_string)
+      answer = Completion.complete(selection, answer_string)
       raise NoAutoCompleteMatch unless answer
       answer
     end
@@ -448,16 +462,18 @@ class HighLine
     # @param answer_string [String]
     # @return [String] answer string with whitespaces removed
     def remove_whitespace(answer_string)
-      if !whitespace
-        answer_string
-      elsif [:strip, :chomp].include?(whitespace)
-        answer_string.send(whitespace)
-      elsif whitespace == :collapse
+      case whitespace
+      when :strip
+        answer_string.strip
+      when :chomp
+        answer_string.chomp
+      when :collapse
         answer_string.gsub(/\s+/, " ")
-      elsif [:strip_and_collapse, :chomp_and_collapse].include?(whitespace)
-        result = answer_string.send(whitespace.to_s[/^[a-z]+/])
-        result.gsub(/\s+/, " ")
-      elsif whitespace == :remove
+      when :strip_and_collapse
+        answer_string.strip.gsub(/\s+/, " ")
+      when :chomp_and_collapse
+        answer_string.chomp.gsub(/\s+/, " ")
+      when :remove
         answer_string.gsub(/\s+/, "")
       else
         answer_string
@@ -482,10 +498,8 @@ class HighLine
     def selection
       if completion.is_a?(Array)
         completion
-      elsif [File, Pathname].include?(completion)
-        Dir[File.join(directory.to_s, glob)].map do |file|
-          File.basename(file)
-        end
+      elsif completes_files?
+        files_in_directory
       else
         []
       end
@@ -558,11 +572,7 @@ class HighLine
       else
         # evaluate ERb under initial scope, so it will have
         # access to question and answer
-        template = if ERB.instance_method(:initialize).parameters.assoc(:key) # Ruby 2.6+
-          ERB.new(confirm, trim_mode: "%")
-        else
-          ERB.new(confirm, nil, "%")
-        end
+        template = ERB.new(confirm, trim_mode: "%")
         template_renderer = TemplateRenderer.new(template, self, highline)
         template_renderer.render
       end
@@ -606,6 +616,18 @@ class HighLine
     end
 
     private
+
+    def default_directory
+      Pathname.new(File.expand_path(File.dirname($PROGRAM_NAME)))
+    end
+
+    def completes_files?
+      [File, Pathname].include?(completion)
+    end
+
+    def files_in_directory
+      Dir[File.join(directory.to_s, glob)].map { |file| File.basename(file) }
+    end
 
     #
     # Adds the default choice to the end of question between <tt>|...|</tt>.

@@ -9,7 +9,7 @@
 #
 #  This is Free Software.  See LICENSE and COPYING for details.
 
-require "highline/compatibility"
+require_relative "compatibility"
 
 class HighLine
   # Basic Terminal class which HighLine will direct
@@ -20,18 +20,20 @@ class HighLine
     # @param input [IO] input stream
     # @param output [IO] output stream
     def self.get_terminal(input, output)
-      # First of all, probe for io/console
-      begin
-        require "io/console"
-        require "highline/terminal/io_console"
-        terminal = HighLine::Terminal::IOConsole.new(input, output)
-      rescue LoadError
-        require "highline/terminal/unix_stty"
-        terminal = HighLine::Terminal::UnixStty.new(input, output)
-      end
-
+      terminal = probe_terminal(input, output)
       terminal.initialize_system_extensions
       terminal
+    end
+
+    # @api private
+    def self.probe_terminal(input, output)
+      # First of all, probe for io/console
+      require "io/console"
+      require_relative "terminal/io_console"
+      HighLine::Terminal::IOConsole.new(input, output)
+    rescue LoadError
+      require_relative "terminal/unix_stty"
+      HighLine::Terminal::UnixStty.new(input, output)
     end
 
     # @return [IO] input stream
@@ -90,46 +92,6 @@ class HighLine
         end
 
       question.format_answer(raw_answer)
-    end
-
-    # Get one line using #readline_read
-    # @param (see #get_line)
-    def get_line_with_readline(question, highline)
-      require "reline" # load only if needed
-
-      raw_answer = readline_read(question, highline)
-
-      if !raw_answer && highline.track_eof?
-        raise EOFError, "The input stream is exhausted."
-      end
-
-      raw_answer || ""
-    end
-
-    # Use readline to read one line
-    # @param question [HighLine::Question] question from where to get
-    #   autocomplete candidate strings
-    def readline_read(question, highline)
-      # prep auto-completion
-      unless question.selection.empty?
-        Reline.completion_proc = lambda do |str|
-          question.selection.grep(/\A#{Regexp.escape(str)}/)
-        end
-      end
-
-      # TODO: Check if this is still needed after Reline
-      # work-around ugly readline() warnings
-      old_verbose = $VERBOSE
-      $VERBOSE    = nil
-
-      raw_answer  = run_preserving_stty do
-        prompt = highline.render_and_ident_statement(question)
-        Reline.readline(prompt, true)
-      end
-
-      $VERBOSE = old_verbose
-
-      raw_answer
     end
 
     # Get one line from terminal using default #gets method.

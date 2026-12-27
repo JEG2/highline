@@ -8,8 +8,8 @@
 #
 #  This is Free Software.  See LICENSE and COPYING for details.
 
-require "highline/question"
-require "highline/menu/item"
+require_relative "question"
+require_relative "menu/item"
 
 class HighLine
   #
@@ -296,8 +296,7 @@ class HighLine
         end
 
       choice(:help, help_help) do |_command, topic|
-        topic.strip!
-        topic.downcase!
+        topic = topic.strip.downcase
         if topic.empty?
           @highline.say(@help["help"])
         else
@@ -537,16 +536,16 @@ class HighLine
     def to_s
       case @layout
       when :list
-        %(<%= header ? "#{header}:\n" : '' %>) +
+        (header ? "<%= header %>:\n" : "") +
           parse_list +
           show_default_if_any +
           "<%= prompt %>"
       when :one_line
-        %(<%= header ? "#{header}:  " : '' %>) +
+        (header ? "<%= header %>:  " : "") +
           "<%= prompt %>" \
           "(" + parse_list + ")" +
           show_default_if_any +
-          "<%= prompt[/\s*$/] %>"
+          prompt.to_s[/ *$/].to_s
       when :menu_only
         parse_list +
           show_default_if_any +

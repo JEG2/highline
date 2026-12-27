@@ -1,8 +1,8 @@
 # coding: utf-8
 
-require "highline/template_renderer"
-require "highline/wrapper"
-require "highline/list"
+require_relative "template_renderer"
+require_relative "wrapper"
+require_relative "list"
 
 class HighLine
   #
@@ -90,13 +90,10 @@ class HighLine
     private
 
     def render_list_items(items)
-      items.to_ary.map do |item|
+      items = items.to_ary unless items.is_a?(Array) # a Menu, for example
+      items.map do |item|
         item = String(item)
-        template = if ERB.instance_method(:initialize).parameters.assoc(:key) # Ruby 2.6+
-          ERB.new(item, trim_mode: "%")
-        else
-          ERB.new(item, nil, "%")
-        end
+        template = ERB.new(item, trim_mode: "%")
         template_renderer =
           HighLine::TemplateRenderer.new(template, self, highline)
         template_renderer.render

@@ -1,0 +1,20 @@
+say: nil
+  "Hello, \e[31mworld\e[0m!\n"
+ask: 42
+  "Number?  "
+ask block: "Ann"
+  "Name?  |Ann|  "
+agree: true
+  "Ok?  "
+choose: "b"
+  "1. a\n2. b\n?  "
+choose block: "A"
+  "1. a\n?  "
+or_ask: 20
+  "Number?  "
+or_ask integer: 20
+  "Number?  "
+class methods: "\e[31mx\e[0m"
+  ""
+no color: "x"
+  ""
