@@ -21,8 +21,9 @@ DESCRIPTION
   spec.license     = "Ruby"
 
   spec.files       = `git ls-files -z`.split("\x0").reject do |f|
-    # The last ones belong to the mrbgem.
-    f.match(%r{^(test|spec|features|mruby|lib/highline/mruby)/}) || f == "mrbgem.rake"
+    # The last ones belong to the mrbgem and to the Spinel package.
+    f.match(%r{^(test|spec|features|mruby|highline|spinel|lib/highline/mruby)/}) ||
+      %w[mrbgem.rake highline.rb spin.toml].include?(f)
   end
   spec.require_paths = ["lib"]
 

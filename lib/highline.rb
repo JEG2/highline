@@ -23,12 +23,17 @@ require_relative "highline/version"
 require_relative "highline/statement"
 require_relative "highline/list_renderer"
 
-require "erb"
-require "optparse"
-require "date"
-require_relative "highline/terminal/reline"
-require_relative "highline/builtin_styles"
-require_relative "highline/string_extensions"
+# This is the only place of the common code that knows about Spinel.
+if RUBY_ENGINE == "spinel"
+  require_relative "highline/spinel"
+else
+  require "erb"
+  require "optparse"
+  require "date"
+  require_relative "highline/terminal/reline"
+  require_relative "highline/builtin_styles"
+  require_relative "highline/string_extensions"
+end
 
 #
 # A HighLine object is a "high-level line oriented" shell over an input and an

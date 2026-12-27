@@ -23,3 +23,15 @@ namespace :mruby do
     ruby "mruby/test.rb"
   end
 end
+
+namespace :spinel do
+  desc "Update the files generated for Spinel"
+  task :generate do
+    ruby "spinel/generate.rb"
+  end
+
+  desc "Compile the portable scenarios with Spinel and compare them to CRuby"
+  task :test do
+    ruby "spinel/test.rb"
+  end
+end
