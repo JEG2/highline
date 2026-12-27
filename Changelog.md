@@ -2,6 +2,9 @@
 
 Below is a complete listing of changes for each revision of HighLine.
 
+### Unreleased
+* PR #288 - Fix wrapping of lines after a colored line (@vikashagarwal)
+
 ### 3.1.4 / 2026-12-25
 * PR #286 - Fix wrapping of text with backslashes (@vikashagarwal)
 
