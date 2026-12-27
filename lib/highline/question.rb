@@ -446,16 +446,18 @@ class HighLine
     # @param answer_string [String]
     # @return [String] answer string with whitespaces removed
     def remove_whitespace(answer_string)
-      if !whitespace
-        answer_string
-      elsif [:strip, :chomp].include?(whitespace)
-        answer_string.send(whitespace)
-      elsif whitespace == :collapse
+      case whitespace
+      when :strip
+        answer_string.strip
+      when :chomp
+        answer_string.chomp
+      when :collapse
         answer_string.gsub(/\s+/, " ")
-      elsif [:strip_and_collapse, :chomp_and_collapse].include?(whitespace)
-        result = answer_string.send(whitespace.to_s[/^[a-z]+/])
-        result.gsub(/\s+/, " ")
-      elsif whitespace == :remove
+      when :strip_and_collapse
+        answer_string.strip.gsub(/\s+/, " ")
+      when :chomp_and_collapse
+        answer_string.chomp.gsub(/\s+/, " ")
+      when :remove
         answer_string.gsub(/\s+/, "")
       else
         answer_string
