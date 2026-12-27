@@ -20,18 +20,20 @@ class HighLine
     # @param input [IO] input stream
     # @param output [IO] output stream
     def self.get_terminal(input, output)
-      # First of all, probe for io/console
-      begin
-        require "io/console"
-        require_relative "terminal/io_console"
-        terminal = HighLine::Terminal::IOConsole.new(input, output)
-      rescue LoadError
-        require_relative "terminal/unix_stty"
-        terminal = HighLine::Terminal::UnixStty.new(input, output)
-      end
-
+      terminal = probe_terminal(input, output)
       terminal.initialize_system_extensions
       terminal
+    end
+
+    # @api private
+    def self.probe_terminal(input, output)
+      # First of all, probe for io/console
+      require "io/console"
+      require_relative "terminal/io_console"
+      HighLine::Terminal::IOConsole.new(input, output)
+    rescue LoadError
+      require_relative "terminal/unix_stty"
+      HighLine::Terminal::UnixStty.new(input, output)
     end
 
     # @return [IO] input stream
