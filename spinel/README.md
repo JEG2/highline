@@ -2,8 +2,9 @@
 
 HighLine is also a package for [Spinel](https://github.com/matz/spinel), the
 ahead-of-time Ruby compiler. It uses the same `lib/` of the RubyGem. It was
-tested with the revision f98b7ba3 (2026-12-27) on Linux. Spinel changes fast,
-so other revisions may behave differently.
+tested with the revision f98b7ba3 (2026-12-27) on Linux and macOS. The release
+2026.12.22.1 does not work. Spinel changes fast, so other revisions may behave
+differently.
 
 ## Installation
 
