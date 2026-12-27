@@ -66,7 +66,7 @@ class HighLine
       @overwrite    = false
       @user_responses = {}
       @internal_responses = default_responses_hash
-      @directory = Pathname.new(File.expand_path(File.dirname($PROGRAM_NAME)))
+      @directory = default_directory
 
       # allow block to override settings
       yield self if block_given?
@@ -480,10 +480,8 @@ class HighLine
     def selection
       if completion.is_a?(Array)
         completion
-      elsif [File, Pathname].include?(completion)
-        Dir[File.join(directory.to_s, glob)].map do |file|
-          File.basename(file)
-        end
+      elsif completes_files?
+        files_in_directory
       else
         []
       end
@@ -600,6 +598,18 @@ class HighLine
     end
 
     private
+
+    def default_directory
+      Pathname.new(File.expand_path(File.dirname($PROGRAM_NAME)))
+    end
+
+    def completes_files?
+      [File, Pathname].include?(completion)
+    end
+
+    def files_in_directory
+      Dir[File.join(directory.to_s, glob)].map { |file| File.basename(file) }
+    end
 
     #
     # Adds the default choice to the end of question between <tt>|...|</tt>.
