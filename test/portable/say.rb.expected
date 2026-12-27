@@ -1,0 +1,56 @@
+plain: nil
+  "Hello\n"
+same line: nil
+  "Hello "
+empty: ""
+  ""
+colored space: nil
+  "\e[31mHi \e[0m"
+color: nil
+  "This is \e[1mbold\e[0m!\n"
+many: nil
+  "\e[31m\e[47ma b\e[0m.\n"
+constants: nil
+  "\e[5mblink\e[0m\n"
+rgb: nil
+  "\e[38;5;196mred\e[0m\n"
+nested: nil
+  "\e[1min \e[31mx\e[0m\e[0m\n"
+plus: nil
+  "a\e[31mb\e[0m\tc\n"
+escapes: nil
+  "<% literal %> |\n"
+percent: nil
+  "% literal\n100% sure\n"
+unicode: nil
+  "ação \e[31mé\e[0m\n"
+rows: nil
+  "a\nb\n"
+inline: nil
+  "a, b and c\n"
+across: "one    two    three\nfour   five   six  \nseven\n"
+  ""
+down: "one    four   seven\ntwo    five \nthree  six  \n"
+  ""
+uneven across: "one  two  three  four  five  six  seven\n"
+  ""
+uneven down: "one    five \ntwo    six  \nthree  seven\nfour \n"
+  ""
+list template: "\e[31ma\e[0m or b"
+  ""
+list say: nil
+  "one    two  \nthree  four \nfive   six  \nseven\n"
+list empty: ""
+  ""
+wrap: nil
+  "A long line that needs to be\nwrapped \e[31mhere\e[0m.\n"
+wrap word: nil
+  "abcde\nfghij\nkl\n"
+indent: nil
+  "   one\n   two\n"
+indent levels: nil
+  "      text\n"
+page: nil
+  "1\n2\n\n-- press enter/return to continue or q to stop -- \n\n3\n4\n\n-- press enter/return to continue or q to stop -- q\n...\n6\n"
+newline: nil
+  "\n"
