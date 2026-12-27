@@ -12,6 +12,7 @@ require "English"
 require "optparse"
 require "date"
 require "pathname"
+require_relative "completion"
 require_relative "question/answer_converter"
 
 class HighLine
@@ -378,10 +379,7 @@ class HighLine
     # @param answer_string [String]
     # @return [String]
     def choices_complete(answer_string)
-      # cheating, using OptionParser's Completion module
-      choices = selection
-      choices.extend(OptionParser::Completion)
-      answer = choices.complete(answer_string)
+      answer = Completion.complete(selection, answer_string)
       raise NoAutoCompleteMatch unless answer
       answer
     end

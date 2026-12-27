@@ -44,7 +44,7 @@ class HighLine
       rescue ArgumentError => error
         case error.message
         when /ambiguous/
-          # the assumption here is that OptionParser::Completion#complete
+          # the assumption here is that Completion.complete
           # (used for ambiguity resolution) throws exceptions containing
           # the word 'ambiguous' whenever resolution fails
           explain_error(:ambiguous_completion)

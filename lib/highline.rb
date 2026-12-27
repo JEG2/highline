@@ -293,9 +293,7 @@ class HighLine
     lambda do |command| # shell-style selection
       first_word = command.to_s.split.first || ""
 
-      options = menu.options
-      options.extend(OptionParser::Completion)
-      answer = options.complete(first_word)
+      answer = Completion.complete(menu.options, first_word)
 
       raise Question::NoAutoCompleteMatch unless answer
 
