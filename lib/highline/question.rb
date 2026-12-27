@@ -12,7 +12,7 @@ require "English"
 require "optparse"
 require "date"
 require "pathname"
-require "highline/question/answer_converter"
+require_relative "question/answer_converter"
 
 class HighLine
   #

@@ -7,7 +7,7 @@
 #
 #  This is Free Software.  See LICENSE and COPYING for details.
 
-require "highline"
+require_relative "../highline"
 require "forwardable"
 
 #

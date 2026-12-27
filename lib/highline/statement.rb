@@ -1,8 +1,8 @@
 # coding: utf-8
 
-require "highline/wrapper"
-require "highline/paginator"
-require "highline/template_renderer"
+require_relative "wrapper"
+require_relative "paginator"
+require_relative "template_renderer"
 
 class HighLine
   # This class handles proper formatting based

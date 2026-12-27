@@ -9,7 +9,7 @@
 #
 #  This is Free Software.  See LICENSE and COPYING for details.
 
-require "highline/compatibility"
+require_relative "compatibility"
 
 class HighLine
   # Basic Terminal class which HighLine will direct
@@ -23,10 +23,10 @@ class HighLine
       # First of all, probe for io/console
       begin
         require "io/console"
-        require "highline/terminal/io_console"
+        require_relative "terminal/io_console"
         terminal = HighLine::Terminal::IOConsole.new(input, output)
       rescue LoadError
-        require "highline/terminal/unix_stty"
+        require_relative "terminal/unix_stty"
         terminal = HighLine::Terminal::UnixStty.new(input, output)
       end
 

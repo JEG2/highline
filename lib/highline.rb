@@ -14,17 +14,17 @@ require "English"
 require "erb"
 require "optparse"
 require "stringio"
-require "highline/terminal"
-require "highline/custom_errors"
-require "highline/question"
-require "highline/question_asker"
-require "highline/menu"
-require "highline/color_scheme"
-require "highline/style"
-require "highline/version"
-require "highline/statement"
-require "highline/list_renderer"
-require "highline/builtin_styles"
+require_relative "highline/terminal"
+require_relative "highline/custom_errors"
+require_relative "highline/question"
+require_relative "highline/question_asker"
+require_relative "highline/menu"
+require_relative "highline/color_scheme"
+require_relative "highline/style"
+require_relative "highline/version"
+require_relative "highline/statement"
+require_relative "highline/list_renderer"
+require_relative "highline/builtin_styles"
 
 #
 # A HighLine object is a "high-level line oriented" shell over an input and an
@@ -673,4 +673,4 @@ end
 
 HighLine.default_instance = HighLine.new
 
-require "highline/string"
+require_relative "highline/string"

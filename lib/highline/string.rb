@@ -1,6 +1,6 @@
 # coding: utf-8
 
-require "highline/string_extensions"
+require_relative "string_extensions"
 
 class HighLine
   #

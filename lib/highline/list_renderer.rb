@@ -1,8 +1,8 @@
 # coding: utf-8
 
-require "highline/template_renderer"
-require "highline/wrapper"
-require "highline/list"
+require_relative "template_renderer"
+require_relative "wrapper"
+require_relative "list"
 
 class HighLine
   #

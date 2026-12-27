@@ -8,8 +8,8 @@
 #
 #  This is Free Software.  See LICENSE and COPYING for details.
 
-require "highline/question"
-require "highline/menu/item"
+require_relative "question"
+require_relative "menu/item"
 
 class HighLine
   #
