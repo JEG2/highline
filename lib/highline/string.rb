@@ -1,7 +1,5 @@
 # coding: utf-8
 
-require_relative "string_extensions"
-
 class HighLine
   #
   # HighLine::String is a subclass of String with convenience methods added

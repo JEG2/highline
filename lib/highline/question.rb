@@ -9,8 +9,6 @@
 #  This is Free Software.  See LICENSE and COPYING for details.
 
 require "English"
-require "optparse"
-require "date"
 require "pathname"
 require_relative "completion"
 require_relative "question/answer_converter"

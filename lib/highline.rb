@@ -11,8 +11,6 @@
 # This is Free Software.  See LICENSE and COPYING for details.
 
 require "English"
-require "erb"
-require "optparse"
 require "stringio"
 require_relative "highline/terminal"
 require_relative "highline/custom_errors"
@@ -24,8 +22,13 @@ require_relative "highline/style"
 require_relative "highline/version"
 require_relative "highline/statement"
 require_relative "highline/list_renderer"
+
+require "erb"
+require "optparse"
+require "date"
 require_relative "highline/terminal/reline"
 require_relative "highline/builtin_styles"
+require_relative "highline/string_extensions"
 
 #
 # A HighLine object is a "high-level line oriented" shell over an input and an
