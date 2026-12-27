@@ -90,7 +90,8 @@ class HighLine
     private
 
     def render_list_items(items)
-      items.to_ary.map do |item|
+      items = items.to_ary unless items.is_a?(Array) # a Menu, for example
+      items.map do |item|
         item = String(item)
         template = ERB.new(item, trim_mode: "%")
         template_renderer =

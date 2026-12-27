@@ -31,7 +31,7 @@ class HighLine
             replace.sub!(/\n[ \t]+/, "\n")
             line.sub!(search) { replace }
           else
-            line[$LAST_MATCH_INFO.begin(1) + wrap_at, 0] = "\n"
+            line[Regexp.last_match.begin(1) + wrap_at, 0] = "\n"
           end
         end
         wrapped << line
