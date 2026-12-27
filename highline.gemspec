@@ -21,7 +21,8 @@ DESCRIPTION
   spec.license     = "Ruby"
 
   spec.files       = `git ls-files -z`.split("\x0").reject do |f|
-    f.match(%r{^(test|spec|features)/})
+    # The last ones belong to the mrbgem.
+    f.match(%r{^(test|spec|features|mruby|lib/highline/mruby)/}) || f == "mrbgem.rake"
   end
   spec.require_paths = ["lib"]
 

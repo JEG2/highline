@@ -16,3 +16,10 @@ desc "Run some interactive acceptance tests"
 task :acceptance do
   load "test/acceptance/acceptance.rb"
 end
+
+namespace :mruby do
+  desc "Build mruby (from MRUBY_ROOT) with HighLine and test it"
+  task :test do
+    ruby "mruby/test.rb"
+  end
+end

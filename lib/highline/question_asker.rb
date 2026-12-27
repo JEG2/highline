@@ -49,7 +49,7 @@ class HighLine
           # the word 'ambiguous' whenever resolution fails
           explain_error(:ambiguous_completion)
           retry
-        when /invalid value for/
+        when /invalid (?:value|string) for/ # mruby says "string"
           explain_error(:invalid_type)
           retry
         else

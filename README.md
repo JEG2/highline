@@ -175,6 +175,11 @@ You can also build and install directly:
 $ rake install
 ```
 
+Other Ruby implementations
+--------------------------
+
+HighLine is also a mrbgem. See [mruby/README.md](mruby/README.md).
+
 Contributing
 ------------
 
