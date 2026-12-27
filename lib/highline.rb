@@ -24,6 +24,7 @@ require_relative "highline/style"
 require_relative "highline/version"
 require_relative "highline/statement"
 require_relative "highline/list_renderer"
+require_relative "highline/terminal/reline"
 require_relative "highline/builtin_styles"
 
 #
