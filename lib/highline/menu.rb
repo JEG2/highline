@@ -537,16 +537,16 @@ class HighLine
     def to_s
       case @layout
       when :list
-        %(<%= header ? "#{header}:\n" : '' %>) +
+        (header ? "<%= header %>:\n" : "") +
           parse_list +
           show_default_if_any +
           "<%= prompt %>"
       when :one_line
-        %(<%= header ? "#{header}:  " : '' %>) +
+        (header ? "<%= header %>:  " : "") +
           "<%= prompt %>" \
           "(" + parse_list + ")" +
           show_default_if_any +
-          "<%= prompt[/\s*$/] %>"
+          prompt.to_s[/ *$/].to_s
       when :menu_only
         parse_list +
           show_default_if_any +
