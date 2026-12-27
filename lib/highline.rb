@@ -256,7 +256,8 @@ class HighLine
   # @param character [Boolean, :getc] character mode to be passed to
   #   Question#character
   # @see Question#character
-  def agree(yes_or_no_question, character = nil)
+  def agree(yes_or_no_question, character = nil, &details)
+    customize = block_given?
     ask(yes_or_no_question, ->(yn) { yn.downcase[0] == "y" }) do |q|
       q.validate                 = /\A(?:y(?:es)?|no?)\Z/i
       q.responses[:not_valid]    = 'Please enter "yes" or "no".'
@@ -264,7 +265,7 @@ class HighLine
       q.character                = character
       q.completion               = %w[yes no]
 
-      yield q if block_given?
+      details.call(q) if customize
     end
   end
 

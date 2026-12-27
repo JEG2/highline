@@ -115,7 +115,7 @@ class HighLine
     # fast enough to have letters still show up (when reading character by
     # character only).
     #
-    attr_accessor :echo
+    attr_reader :echo
     #
     # Use the Reline library to fetch input.  This allows input editing as
     # well as keeping a history.  In addition, tab will auto-complete
@@ -138,7 +138,7 @@ class HighLine
     #
     attr_accessor :case
     # Used to provide a default answer to this question.
-    attr_accessor :default
+    attr_reader :default
     # Set it to a truthy or falsy value to enable or disable showing the default
     # value hint between vertical bars (pipes) when asking the question.
     # Defaults to +true+
@@ -167,7 +167,7 @@ class HighLine
     #               evaluated with access to question and answer and
     #               is then used as the confirm question.
     # When set to +false+ or +nil+ (the default), answers are not confirmed.
-    attr_accessor :confirm
+    attr_reader :confirm
     #
     # When set, the user will be prompted for multiple answers which will
     # be collected into an Array or Hash and returned as the final answer.
@@ -240,6 +240,24 @@ class HighLine
     # the screen.
     #
     attr_accessor :overwrite
+
+    # These writers are not declared by attr_accessor because Spinel fails to
+    # compile menu.default = "text" when a subclass inherits the generated one.
+
+    # @param value [Object] see {#echo}
+    def echo=(value)
+      @echo = value
+    end
+
+    # @param value [Object] see {#default}
+    def default=(value)
+      @default = value
+    end
+
+    # @param value [Object] see {#confirm}
+    def confirm=(value)
+      @confirm = value
+    end
 
     #
     # Returns the provided _answer_string_ or the default answer for this

@@ -58,7 +58,7 @@ class Object
     ask(*args) do |question|
       question.first_answer = String(self)
 
-      yield(question) if details
+      details.call(question) if details
     end
   end
 end

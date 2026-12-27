@@ -296,8 +296,7 @@ class HighLine
         end
 
       choice(:help, help_help) do |_command, topic|
-        topic.strip!
-        topic.downcase!
+        topic = topic.strip.downcase
         if topic.empty?
           @highline.say(@help["help"])
         else
