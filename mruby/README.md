@@ -1,7 +1,7 @@
 # HighLine for mruby
 
 HighLine is also a mrbgem. It uses the same `lib/` of the RubyGem, plus the
-C code of this directory. It was tested with mruby 4.1.1 on Linux.
+C code of this directory. It was tested with mruby 4.1.1 on Linux and macOS.
 
 ## Installation
 

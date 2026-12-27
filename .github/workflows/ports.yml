@@ -1,0 +1,31 @@
+name: Ports
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  mruby:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        mruby: ['4.1.1', master]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.mruby == 'master' }}
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7
+      with:
+        repository: mruby/mruby
+        ref: ${{ matrix.mruby }}
+        path: tools/mruby
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '4.0'
+    - name: Run tests
+      run: rake mruby:test
+      env:
+        MRUBY_ROOT: ${{ github.workspace }}/tools/mruby
