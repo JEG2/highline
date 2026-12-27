@@ -558,11 +558,7 @@ class HighLine
       else
         # evaluate ERb under initial scope, so it will have
         # access to question and answer
-        template = if ERB.instance_method(:initialize).parameters.assoc(:key) # Ruby 2.6+
-          ERB.new(confirm, trim_mode: "%")
-        else
-          ERB.new(confirm, nil, "%")
-        end
+        template = ERB.new(confirm, trim_mode: "%")
         template_renderer = TemplateRenderer.new(template, self, highline)
         template_renderer.render
       end
