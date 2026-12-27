@@ -418,7 +418,8 @@ class HighLine
     end
 
     def find_item_from_selection(items, selection)
-      if selection =~ /^\d+$/ # is a number?
+      if selection =~ /^\d+$/ && @select_by != :name &&
+         map_items_by_index.include?(selection)
         get_item_by_number(items, selection)
       else
         get_item_by_letter(items, selection)

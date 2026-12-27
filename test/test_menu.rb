@@ -486,6 +486,25 @@ class TestMenu < Minitest::Test
     assert_equal("Sample1", selected)
   end
 
+  def test_numbers_as_names
+    @input << "2025\n0\n"
+    @input.rewind
+
+    assert_equal("2025", @terminal.choose("2024", "2025"))
+    assert_equal("0", @terminal.choose("0", "10", "20"))
+  end
+
+  def test_numbers_as_names_when_selected_by_name
+    @input << "1\n"
+    @input.rewind
+
+    selected = @terminal.choose do |menu|
+      menu.index = :none
+      menu.choices "3", "2", "1"
+    end
+    assert_equal("1", selected)
+  end
+
   def test_hidden
     @input << "Hidden\n4\n"
     @input.rewind
