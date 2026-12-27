@@ -1,17 +1,9 @@
 # coding: utf-8
 
-require "forwardable"
-
 class HighLine
   class Question
     # It provides all answer conversion flow.
     class AnswerConverter
-      extend Forwardable
-
-      def_delegators :@question,
-                     :answer, :answer=,
-                     :directory, :answer_type, :choices_complete
-
       # It should be initialized with a Question object.
       # The class will get the answer from {Question#answer}
       # and then convert it to the proper {Question#answer_type}.
@@ -82,6 +74,26 @@ class HighLine
       # @return [Proc] answer converted to an Proc
       def to_proc
         answer_type.call(answer)
+      end
+
+      def answer
+        @question.answer
+      end
+
+      def answer=(value)
+        @question.answer = value
+      end
+
+      def answer_type
+        @question.answer_type
+      end
+
+      def directory
+        @question.directory
+      end
+
+      def choices_complete(answer_string)
+        @question.choices_complete(answer_string)
       end
 
       private

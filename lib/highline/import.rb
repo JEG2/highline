@@ -8,7 +8,6 @@
 #  This is Free Software.  See LICENSE and COPYING for details.
 
 require_relative "../highline"
-require "forwardable"
 
 #
 # <tt>require "highline/import"</tt> adds shortcut methods to Kernel, making
@@ -21,8 +20,25 @@ require "forwardable"
 # see that class for detailed explanations.
 #
 module Kernel
-  extend Forwardable
-  def_instance_delegators :HighLine, :agree, :ask, :choose, :say
+  # (see HighLine#agree)
+  def agree(*args, &details)
+    HighLine.agree(*args, &details)
+  end
+
+  # (see HighLine#ask)
+  def ask(*args, &details)
+    HighLine.ask(*args, &details)
+  end
+
+  # (see HighLine#choose)
+  def choose(*args, &details)
+    HighLine.choose(*args, &details)
+  end
+
+  # (see HighLine#say)
+  def say(*args)
+    HighLine.say(*args)
+  end
 end
 
 # When requiring 'highline/import' HighLine adds {#or_ask} to Object so

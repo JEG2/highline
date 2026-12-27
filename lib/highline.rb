@@ -44,14 +44,72 @@ class HighLine
   include BuiltinStyles
   include CustomErrors
 
-  extend SingleForwardable
-  def_single_delegators :@default_instance, :agree, :ask, :choose, :say,
-                        :use_color=, :use_color?, :reset_use_color,
-                        :track_eof=, :track_eof?,
-                        :color, :uncolor, :color_code
-
   class << self
     attr_accessor :default_instance
+
+    # @!group Shortcuts to the default instance
+
+    # (see HighLine#agree)
+    def agree(*args, &details)
+      default_instance.agree(*args, &details)
+    end
+
+    # (see HighLine#ask)
+    def ask(*args, &details)
+      default_instance.ask(*args, &details)
+    end
+
+    # (see HighLine#choose)
+    def choose(*args, &details)
+      default_instance.choose(*args, &details)
+    end
+
+    # (see HighLine#say)
+    def say(statement)
+      default_instance.say(statement)
+    end
+
+    # (see HighLine#use_color=)
+    def use_color=(value)
+      default_instance.use_color = value
+    end
+
+    # (see HighLine#use_color?)
+    def use_color?
+      default_instance.use_color?
+    end
+
+    # (see HighLine#reset_use_color)
+    def reset_use_color
+      default_instance.reset_use_color
+    end
+
+    # (see HighLine#track_eof=)
+    def track_eof=(value)
+      default_instance.track_eof = value
+    end
+
+    # (see HighLine#track_eof?)
+    def track_eof?
+      default_instance.track_eof?
+    end
+
+    # (see HighLine#color)
+    def color(*args)
+      default_instance.color(*args)
+    end
+
+    # (see HighLine#uncolor)
+    def uncolor(string)
+      default_instance.uncolor(string)
+    end
+
+    # (see HighLine#color_code)
+    def color_code(*colors)
+      default_instance.color_code(*colors)
+    end
+
+    # @!endgroup
 
     # Pass ColorScheme to set a HighLine color scheme.
     attr_accessor :color_scheme
