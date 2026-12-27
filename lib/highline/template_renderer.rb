@@ -28,7 +28,12 @@ class HighLine
 
     # @return [String] rendered template
     def render
-      template.result(binding)
+      template.result(template_context)
+    end
+
+    # @return [Binding] what ERB needs
+    def template_context
+      binding
     end
 
     # Returns an error message when the called method
