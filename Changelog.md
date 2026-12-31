@@ -3,6 +3,7 @@
 Below is a complete listing of changes for each revision of HighLine.
 
 ### Unreleased
+* PR #292 - Fix the layout of lists and wrapped text with RGB or bright background colors (@vikashagarwal)
 * PR #291 - Fix choosing a menu item whose name is a number (@vikashagarwal)
 * PR #288 - Fix wrapping of lines after a colored line (@vikashagarwal)
 

@@ -1086,6 +1086,15 @@ class TestHighLine < Minitest::Test
                  @output.string)
   end
 
+  def test_lists_with_rgb_and_bright_colors
+    red = HighLine.color("a", :rgb_ff0000)
+    on_red = HighLine.color("b", :on_bright_red)
+
+    assert_equal("\e[38;5;196ma\e[0m    \e[101mb\e[0m  \n" \
+                  "ccc  d  \n",
+                 @terminal.list([red, on_red, "ccc", "d"], :columns_across, 2))
+  end
+
   def test_lists_with_zero_items
     modes = [nil, :rows, :inline, :columns_across, :columns_down]
     modes.each do |mode|
