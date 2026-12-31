@@ -47,7 +47,7 @@ class HighLine
     # @return [Integer] length based on the visual size of the String
     #   (without the escape codes)
     def self.actual_length(string_with_escapes)
-      string_with_escapes.to_s.gsub(/\e\[\d{1,2}m/, "").length
+      string_with_escapes.to_s.gsub(/\e\[\d+(;\d+)*m/, "").length
     end
   end
 end
